@@ -16,6 +16,8 @@ try:
    file=Path('dist')/path.lstrip('/')/'index.html'
    html=file.read_text();css=Path('dist/assets/site.css').read_text()
    html=html.replace('<link rel="stylesheet" href="/assets/site.css">','<style>'+css+'</style>')
+   html=html.replace('<link rel="stylesheet" href="/assets/conversion.css">','<style>'+Path('dist/assets/conversion.css').read_text()+'</style>')
+   html=html.replace('<script src="/assets/conversion.js" defer></script>','')
    html=re.sub(r'<script src="/assets/site.js" type="module"></script>','',html)
    for filename in ['logo.svg','territory.svg']:
     data=base64.b64encode((Path('dist/assets')/filename).read_bytes()).decode()
@@ -25,6 +27,7 @@ try:
     model=Path('dist/assets/model.js').read_text().replace('export ','')
     script=Path('dist/assets/site.js').read_text().split('\n',1)[1]
     page.add_script_tag(content='(()=>{'+model+'\n'+script+'})()')
+    page.add_script_tag(content=Path('dist/assets/conversion.js').read_text())
   load();page.wait_for_selector('.demo-kpis');
   for width in [320,360,390,600,768,1024,1440,1920]:
    page.set_viewport_size({'width':width,'height':950});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Horizontal overflow: {width}';print('Responsive:',width)
