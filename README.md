@@ -16,7 +16,9 @@ Abrir `http://localhost:8080`. Para comprobar la versión compilada: `python3 -m
 
 ## Publicación independiente
 
-Crear en GitHub un repositorio vacío `agrodespacho-website`, preferiblemente privado. No inicializar con README si se va a importar este historial. Desde el proyecto:
+**Dominio de producción:** https://agrodespacho-website.pepeel0120.workers.dev/. El proyecto está conectado a Cloudflare Workers Static Assets desde `main`; `wrangler.jsonc` sirve `dist`. Build: `npm run build`; deploy: `npx wrangler deploy`. El origen canónico se configura automáticamente durante la compilación; `PUBLIC_SITE_URL` permite sustituirlo si se cambia de dominio.
+
+El repositorio público `Pudin0120/agrodespacho-website` aloja únicamente este sitio comercial. Para una nueva instalación, crear un repositorio vacío. No inicializar con README si se va a importar este historial. Desde el proyecto:
 
 ```sh
 git remote add origin https://github.com/Pudin0120/agrodespacho-website.git
