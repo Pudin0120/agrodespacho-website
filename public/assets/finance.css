@@ -21,3 +21,9 @@
 @media(max-width:940px){.fi-layout{grid-template-columns:100%}.fi-panel{width:100%;max-width:650px;justify-self:center}}
 @media(max-width:400px){.fi-panel{padding:14px}.fi-inputs,.fi-values{gap:6px;font-size:.8rem}.fi-inputs select{font-size:.9rem}}
 .fit-float.fi-hidden{visibility:hidden}
+#fi-results[hidden]{display:none}
+#fi-results h4{font-size:.93rem;margin:18px 0 12px}
+#fi-message{min-height:3.3em}
+.fi-inputs select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.fi-panel b,.fi-values strong{overflow-wrap:anywhere}
+@media(max-width:350px){.fi-inputs,.fi-values{grid-template-columns:1fr}}

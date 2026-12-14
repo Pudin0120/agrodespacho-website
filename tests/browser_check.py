@@ -30,13 +30,27 @@ try:
     page.add_script_tag(content=Path('dist/assets/conversion.js').read_text())
   load();page.wait_for_selector('.demo-kpis');
   if not os.environ.get('OFFLINE_DOM'):
+   page.locator('.hero a[href="#finanzas"]').click()
    page.wait_for_selector('#fi-events li')
+   assert page.url.endswith('#finanzas')
+   assert len(page.locator('#fi-events li').all()) == 3
+   assert page.locator('#fi-line').get_attribute('d').startswith('M48 50')
+   for control, value in [('fi-days','30'), ('fi-cost','1000000')]:
+    page.eval_on_selector('#'+control, "el => {el.selectedIndex=-1; el.dispatchEvent(new Event('change'))}")
+    assert page.locator('#fi-results').is_hidden()
+    assert 'Selecciona' in page.locator('#fi-message').inner_text()
+    page.select_option('#'+control,value)
+    assert page.locator('#fi-results').is_visible()
    assert '2.000.000' in page.locator('#fi-gap').inner_text()
    page.select_option('#fi-days','15')
    assert 'antes' in page.locator('#fi-message').inner_text()
    page.select_option('#fi-cost','1500000')
    page.select_option('#fi-days','45')
    assert '25 días' in page.locator('#fi-message').inner_text()
+   assert 'H378 V54' in page.locator('#fi-line').get_attribute('d')
+   assert page.locator('#fi-events li').last.inner_text().startswith('Día 45')
+   assert page.locator('#finanzas a[href^="https://wa.me/"]').count()==1
+   page.evaluate('window.scrollTo(0,0)')
    assert '2.500.000' in page.locator('#fi-margin').inner_text()
    assert '2.500.000' in page.locator('#fi-gap').inner_text()
   for width in [320,360,390,600,768,1024,1440,1920]:
