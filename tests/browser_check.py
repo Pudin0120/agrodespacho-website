@@ -29,6 +29,16 @@ try:
     page.add_script_tag(content='(()=>{'+model+'\n'+script+'})()')
     page.add_script_tag(content=Path('dist/assets/conversion.js').read_text())
   load();page.wait_for_selector('.demo-kpis');
+  if not os.environ.get('OFFLINE_DOM'):
+   page.wait_for_selector('#fi-events li')
+   assert '2.000.000' in page.locator('#fi-gap').inner_text()
+   page.select_option('#fi-days','15')
+   assert 'antes' in page.locator('#fi-message').inner_text()
+   page.select_option('#fi-cost','1500000')
+   page.select_option('#fi-days','45')
+   assert '25 días' in page.locator('#fi-message').inner_text()
+   assert '2.500.000' in page.locator('#fi-margin').inner_text()
+   assert '2.500.000' in page.locator('#fi-gap').inner_text()
   for width in [320,360,390,600,768,1024,1440,1920]:
    page.set_viewport_size({'width':width,'height':950});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Horizontal overflow: {width}';print('Responsive:',width)
   page.set_viewport_size({'width':1440,'height':1000});page.screenshot(path=str(Path(os.environ.get('SCREENSHOT_DIR','/mnt/data'))/'agrodespacho-preview-desktop.png'),full_page=False)
